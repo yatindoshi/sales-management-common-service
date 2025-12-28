@@ -12,16 +12,16 @@ import lombok.NoArgsConstructor;
 @Getter
 public class UserDto {
     private String name;
-    private String email;
+    private String contact;
+
     private String password;
     private UserType userType;
     private String organization;
 
     public UserDto(User user) {
-        this.name = user.getFullName();
-        this.email = user.getContact();
+        this.name = user.getName();
+        this.contact = user.getContact();
         this.organization = user.getOrganization();
         this.userType = user.getUserType();
-        this.password = user.getPassword();
     }
 }

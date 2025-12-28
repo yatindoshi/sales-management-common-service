@@ -33,7 +33,7 @@ public class UserController {
     @GetMapping("/users/{userId}")
     @ResponseBody
     public User findUser(@PathVariable(name = "userId") String userId,
-                         @RequestParam(name = "status", required = false, defaultValue = "APPROVED") String status) {
+                         @RequestParam(name = "status", required = false, defaultValue = "NEW") String status) {
             return userService.getUser(userId, status);
     }
 

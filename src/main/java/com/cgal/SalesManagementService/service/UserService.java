@@ -33,7 +33,7 @@ public class UserService {
     public User updateStatus(String userId, String status) {
         try {
             var userStatus = UserStatus.valueOf(status);
-            var existingUser = userRepository.findById(UUID.fromString(userId))
+            var existingUser = userRepository.findById(userId)
                     .orElseThrow(() -> new RuntimeException("User is not present in the system" + userId));
             existingUser.updateStatus(userStatus);
             return userRepository.save(existingUser);
@@ -46,12 +46,11 @@ public class UserService {
     public User getUser(String userId, String status) {
         try {
             var userStatus = UserStatus.valueOf(status);
-            var existingUser = userRepository.findByGuidAndStatus(UUID.fromString(userId), userStatus)
+            var existingUser = userRepository.findByGuidAndStatus(userId, userStatus)
                     .orElseThrow(() -> new RuntimeException("User is not present in the system" + userId));
-            existingUser.updateStatus(userStatus);
-            return userRepository.save(existingUser);
+            return existingUser;
         } catch (Exception e) {
-            log.error("Error while updating status of a user={}", userId);
+            log.error("Error while retrieving user={}", userId);
             throw new RuntimeException("Error while updating status user=" + userId);
         }
     }

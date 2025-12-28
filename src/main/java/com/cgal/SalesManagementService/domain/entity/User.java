@@ -8,7 +8,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.time.OffsetDateTime;
-import java.util.UUID;
 
 
 @NoArgsConstructor
@@ -18,8 +17,8 @@ import java.util.UUID;
 @Table(name = "users")
 public class User {
     @Id
-    private UUID guid;
-    private String fullName;
+    private String guid;
+    private String name;
     private String contact;
     private String password;
     @Enumerated(EnumType.STRING)
@@ -34,12 +33,12 @@ public class User {
     private OffsetDateTime lastUpdatedDate;
 
     public User(UserDto userDto) {
-        guid = UUID.randomUUID();
-        fullName = userDto.getName();
+        guid = userDto.getContact();
+        name = userDto.getName();
         password = userDto.getPassword();
         userType = userDto.getUserType();
         status = UserStatus.NEW;
-        contact = userDto.getEmail();
+        contact = userDto.getContact();
         organization = userDto.getOrganization();
         createdDate = OffsetDateTime.now();
         lastUpdatedDate = OffsetDateTime.now();

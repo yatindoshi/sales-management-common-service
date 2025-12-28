@@ -11,9 +11,9 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-public interface UserRepository extends JpaRepository<User, UUID> {
+public interface UserRepository extends JpaRepository<User, String> {
 
-    Optional<User> findByGuidAndStatus(UUID id, UserStatus status);
+    Optional<User> findByGuidAndStatus(String id, UserStatus status);
 
     Optional<User> findByContactAndPasswordAndUserType(String contact, String password, UserType userType);
 }
